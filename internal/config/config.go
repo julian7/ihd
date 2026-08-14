@@ -1,0 +1,96 @@
+package config
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
+
+const DefaultPreamble = `# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+`
+
+const (
+	DefaultEmptyReleaseMessage = "No notable changes"
+	DefaultDateFormat          = "January 2, 2006"
+	DefaultBaseVersion         = "v0.0.0"
+	DefaultKindHeadingTemplate = "### {kind}"
+)
+
+// Config holds settings that affect changelog rendering and version
+// suggestion, overridable via one of the files in searchPaths.
+type Config struct {
+	Preamble            string `yaml:"preamble"`
+	EmptyReleaseMessage string `yaml:"empty_release_message"`
+	DateFormat          string `yaml:"date_format"`
+	KindHeadingTemplate string `yaml:"kind_heading_template"`
+	ReleaseLinkTemplate string `yaml:"release_link_template"`
+	DefaultBaseVersion  string `yaml:"default_base_version"`
+}
+
+func defaults() *Config {
+	return &Config{
+		Preamble:            DefaultPreamble,
+		EmptyReleaseMessage: DefaultEmptyReleaseMessage,
+		DateFormat:          DefaultDateFormat,
+		KindHeadingTemplate: DefaultKindHeadingTemplate,
+		ReleaseLinkTemplate: "",
+		DefaultBaseVersion:  DefaultBaseVersion,
+	}
+}
+
+// Load loads configuration file from provided directory.
+func Load(dir string) (*Config, error) {
+	cfg := defaults()
+
+	searchPaths := []string{
+		".ihd.yaml",
+		".ihd.yml",
+		"ihd.yaml",
+		"ihd.yml",
+		filepath.Join(".changes", "config.yaml"),
+		filepath.Join(".changes", "config.yml"),
+		filepath.Join(".config", "ihd.yaml"),
+		filepath.Join(".config", "ihd.yml"),
+	}
+
+	for _, rel := range searchPaths {
+		path := filepath.Join(dir, rel)
+		data, err := os.ReadFile(path)
+		if err != nil {
+			if os.IsNotExist(err) {
+				continue
+			}
+			return nil, fmt.Errorf("read config %s: %w", path, err)
+		}
+
+		if err = yaml.Unmarshal(data, &cfg); err != nil {
+			return nil, fmt.Errorf("parse config %s: %w", path, err)
+		}
+		return cfg, nil
+	}
+
+	return cfg, nil
+}
+
+// ReleaseLink expands ReleaseLinkTemplate for version, replacing the "{version}"
+// placeholder.
+func (c *Config) ReleaseLink(version string) string {
+	if c.ReleaseLinkTemplate == "" {
+		return ""
+	}
+	return strings.ReplaceAll(c.ReleaseLinkTemplate, "{version}", version)
+}
+
+// KindHeading expands KindHeadingTemplate for kind (e.g. "Added"),
+// replacing the "{kind}" placeholder.
+func (c *Config) KindHeading(kind string) string {
+	return strings.ReplaceAll(c.KindHeadingTemplate, "{kind}", kind)
+}

@@ -1,0 +1,18 @@
+[tools]
+golangci-lint = "latest"
+
+[tasks.build]
+description = "Build the application"
+run = "go build ."
+
+[tasks.check]
+description = "Check the application"
+run = [
+    "go test ./...",
+    "golangci-lint run ./..."
+]
+
+[tasks.release]
+description = "Run goreleaser using ihd-generated release notes"
+shell = 'bash -c'
+run = "goreleaser release --clean --release-notes=<(go run . latest)"
