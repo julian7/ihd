@@ -2,6 +2,9 @@
 golangci-lint = "latest"
 goreleaser = "latest"
 
+[shell_alias]
+ihd = "go run ."
+
 [tasks.build]
 description = "Build the application"
 run = "go build ."

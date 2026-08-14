@@ -1,0 +1,4 @@
+message: local ihd command alias to go run
+kind: Added
+severity: patch
+author: Balazs Nagy <julsevern@gmail.com>
