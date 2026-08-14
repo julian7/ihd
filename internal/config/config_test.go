@@ -57,8 +57,8 @@ kind_heading_template: "## {kind}"
 func TestLoadSearchOrder(t *testing.T) {
 	dir := t.TempDir()
 	writeConfig(t, dir, "ihd.yaml", `default_base_version: "v9.9.9"`)
-	writeConfig(t, dir, ".ihd.yaml", `default_base_version: "v2.0.0"`)
-	writeConfig(t, dir, ".changes/config.yaml", `default_base_version: "v1.0.0"`)
+	writeConfig(t, dir, ".ihd.yaml", `default_base_version: "v1.0.0"`)
+	writeConfig(t, dir, ".changes/config.yaml", `default_base_version: "v2.0.0"`)
 
 	cfg, err := Load(dir)
 	if err != nil {
