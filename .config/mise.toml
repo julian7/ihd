@@ -1,5 +1,6 @@
 [tools]
 golangci-lint = "latest"
+goreleaser = "latest"
 
 [tasks.build]
 description = "Build the application"
