@@ -210,3 +210,86 @@ func TestExtractLatestNoVersions(t *testing.T) {
 		t.Errorf("expected ok=false when there are no version headings")
 	}
 }
+
+func TestLatestVersionSkipsUnreleased(t *testing.T) {
+	doc := "# Changelog\n\n## [Unreleased]\n\n### Added\n- something pending\n\n" +
+		"## [v1.5.0] - August 13, 2026\n\n### Added\n- x\n"
+	v, ok := LatestVersion(doc)
+	if !ok || v != "v1.5.0" {
+		t.Errorf("LatestVersion() = (%q, %v), want (v1.5.0, true)", v, ok)
+	}
+}
+
+func TestLatestVersionOnlyUnreleased(t *testing.T) {
+	doc := "# Changelog\n\n## [Unreleased]\n\n### Added\n- something pending\n"
+	_, ok := LatestVersion(doc)
+	if ok {
+		t.Errorf("expected ok=false when only an Unreleased section is present")
+	}
+}
+
+func TestExtractLatestSkipsUnreleased(t *testing.T) {
+	doc := "# Changelog\n\n## [Unreleased]\n\n### Added\n- something pending\n\n" +
+		"## [v1.5.0] - August 13, 2026\n\n### Added\n- x\n\n" +
+		"[v1.5.0]: https://example.com/tag/v1.5.0\n"
+
+	section, ok := ExtractLatest(doc)
+	if !ok {
+		t.Fatalf("ExtractLatest: expected ok=true")
+	}
+	if section.Heading != "## [v1.5.0] - August 13, 2026" {
+		t.Errorf("Heading = %q, want the first released version, not Unreleased", section.Heading)
+	}
+	if strings.Contains(section.Body, "something pending") {
+		t.Errorf("body should not contain Unreleased entries, got: %q", section.Body)
+	}
+}
+
+func TestInsertRemovesUnreleasedSection(t *testing.T) {
+	existing := "# Changelog\n\n## [Unreleased]\n\n### Added\n- pending change\n\n" +
+		"## [v1.4.0] - July 1, 2026\n\n### Added\n- Initial ihd add command.\n"
+	section := Section{Heading: "## [v1.5.0] - August 13, 2026", Body: "### Added\n- Add check command."}
+
+	got := Insert(existing, section)
+
+	if strings.Contains(got, "Unreleased") {
+		t.Errorf("expected Unreleased section to be removed, got:\n%s", got)
+	}
+	if strings.Contains(got, "pending change") {
+		t.Errorf("expected Unreleased body to be removed, got:\n%s", got)
+	}
+	idxNew := strings.Index(got, "## [v1.5.0]")
+	idxOld := strings.Index(got, "## [v1.4.0]")
+	if idxNew == -1 || idxOld == -1 || idxNew > idxOld {
+		t.Errorf("expected new version above old version, got:\n%s", got)
+	}
+}
+
+func TestInsertRemovesUnreleasedSectionAndItsLink(t *testing.T) {
+	existing := "# Changelog\n\n## [Unreleased]\n\n### Added\n- pending change\n\n" +
+		"## [v1.4.0] - July 1, 2026\n\n### Added\n- Initial ihd add command.\n\n" +
+		"[Unreleased]: https://example.com/compare/v1.4.0...HEAD\n" +
+		"[v1.4.0]: https://example.com/tag/v1.4.0\n"
+	section := Section{Heading: "## [v1.5.0] - August 13, 2026", Body: "### Added\n- Add check command."}
+
+	got := Insert(existing, section)
+
+	if strings.Contains(got, "[Unreleased]:") {
+		t.Errorf("expected stale Unreleased footer link to be removed, got:\n%s", got)
+	}
+	if !strings.Contains(got, "[v1.4.0]: https://example.com/tag/v1.4.0") {
+		t.Errorf("expected unrelated footer link to be preserved, got:\n%s", got)
+	}
+}
+
+func TestInsertWithOnlyUnreleasedSection(t *testing.T) {
+	existing := "# Changelog\n\n## [Unreleased]\n\n### Added\n- pending change\n"
+	section := Section{Heading: "## [v1.0.0] - August 13, 2026", Body: "### Added\n- Initial release"}
+
+	got := Insert(existing, section)
+
+	want := "# Changelog\n\n## [v1.0.0] - August 13, 2026\n\n### Added\n- Initial release\n"
+	if got != want {
+		t.Errorf("Insert with only Unreleased section =\n%q\nwant\n%q", got, want)
+	}
+}
