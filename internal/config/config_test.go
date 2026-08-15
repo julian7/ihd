@@ -30,6 +30,12 @@ func TestLoadDefaultsWhenNoFile(t *testing.T) {
 	if cfg.ReleaseLinkTemplate != "" {
 		t.Errorf("TagLinkTemplate should default to empty")
 	}
+	if cfg.ChangelogPath != DefaultChangelogPath {
+		t.Errorf("ChangelogPath = %q, want default", cfg.ChangelogPath)
+	}
+	if cfg.ChangesDir != DefaultChangesDir {
+		t.Errorf("ChangesDir = %q, want default", cfg.ChangesDir)
+	}
 }
 
 func TestLoadPartialOverride(t *testing.T) {

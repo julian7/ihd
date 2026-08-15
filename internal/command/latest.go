@@ -8,6 +8,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"ihavedone.com/ihd/internal/changelog"
+	"ihavedone.com/ihd/internal/config"
 )
 
 func latestCommand() *cli.Command {
@@ -15,7 +16,6 @@ func latestCommand() *cli.Command {
 		Name:  "latest",
 		Usage: "extract the newest version section from CHANGELOG.md, for goreleaser/ko/etc.",
 		Flags: []cli.Flag{
-			&changelogFlag,
 			&cli.StringFlag{
 				Name:  "output",
 				Usage: "write to this file instead of stdout",
@@ -26,16 +26,21 @@ func latestCommand() *cli.Command {
 }
 
 func runLatest(ctx context.Context, cmd *cli.Command) error {
-	changelogPath := cmd.String("changelog")
-
-	data, err := os.ReadFile(changelogPath)
+	cfg, err := config.Load(".")
 	if err != nil {
-		return fmt.Errorf("read %s: %w", changelogPath, err)
+		return err
+	}
+
+	path := cfg.ChangelogPath
+
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("read %s: %w", path, err)
 	}
 
 	section, ok := changelog.ExtractLatest(string(data))
 	if !ok {
-		return fmt.Errorf("%s has no version section yet", changelogPath)
+		return fmt.Errorf("%s has no version section yet", path)
 	}
 
 	rendered := section.Heading + "\n\n" + section.Body + "\n"

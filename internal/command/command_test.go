@@ -301,3 +301,44 @@ func TestNextVersionAlias(t *testing.T) {
 		t.Errorf("next-version and its alias next produced different output: %q vs %q", out1, out2)
 	}
 }
+
+func TestConfigDrivesChangelogAndChangesDir(t *testing.T) {
+	chdirTemp(t)
+
+	cfgContent := "changelog_path: HISTORY.md\nchanges_dir: changelog-fragments\n"
+	if err := os.WriteFile(".ihd.yaml", []byte(cfgContent), 0o644); err != nil {
+		t.Fatalf("write config: %v", err)
+	}
+
+	if _, err := run(t, "-k", "Added", "-s", "minor", "Add widget support"); err != nil {
+		t.Fatalf("add: %v", err)
+	}
+
+	entries, err := os.ReadDir(filepath.Join("changelog-fragments", "unreleased"))
+	if err != nil {
+		t.Fatalf("read configured unreleased dir: %v", err)
+	}
+	if len(entries) != 1 {
+		t.Fatalf("expected 1 fragment under configured changes-dir, got %d", len(entries))
+	}
+
+	out, err := run(t, "release", "--version", "v0.1.0")
+	if err != nil {
+		t.Fatalf("release: %v (%s)", err, out)
+	}
+
+	if _, err = os.Stat("HISTORY.md"); err != nil {
+		t.Errorf("expected release to write configured changelog_path HISTORY.md: %v", err)
+	}
+	if _, err = os.Stat("CHANGELOG.md"); !os.IsNotExist(err) {
+		t.Errorf("release should not have written default CHANGELOG.md, got stat err=%v", err)
+	}
+
+	latestOut, err := run(t, "latest")
+	if err != nil {
+		t.Fatalf("latest: %v (%s)", err, latestOut)
+	}
+	if !strings.HasPrefix(latestOut, "## [v0.1.0]") {
+		t.Errorf("latest output should start with the version heading, got:\n%s", latestOut)
+	}
+}

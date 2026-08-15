@@ -5,17 +5,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/urfave/cli/v3"
 	"ihavedone.com/ihd/internal/config"
 )
 
 const filePerm = 0o644
-
-//nolint:gochecknoglobals // flag definition
-var changelogFlag = cli.StringFlag{
-	Name:  "changelog",
-	Value: "CHANGELOG.md",
-}
 
 func baseRefEnvVars() []string {
 	return []string{

@@ -7,6 +7,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
+	"ihavedone.com/ihd/internal/config"
 	"ihavedone.com/ihd/internal/fragment"
 	"ihavedone.com/ihd/internal/gitutil"
 )
@@ -44,7 +45,12 @@ func runCheck(ctx context.Context, cmd *cli.Command) error {
 		return fmt.Errorf("no base ref: pass --base or set one of %v", envVars)
 	}
 
-	dir := unreleasedDir(cmd.String("changes-dir"))
+	cfg, err := config.Load(".")
+	if err != nil {
+		return err
+	}
+
+	dir := unreleasedDir(cfg.ChangesDir)
 
 	added, err := gitutil.AddedFiles(ctx, ".", base, dir)
 	if err != nil {

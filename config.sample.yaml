@@ -1,30 +1,33 @@
 # Sample ihd config. ihd looks for this file at, in order of priority:
-#   .changes/config.yaml, .changes/config.yml,
 #   .ihd.yaml, .ihd.yml,
-#   ihd.yaml, ihd.yml
+#   ihd.yaml, ihd.yml,
+#   .changes/config.yaml, .changes/config.yml
+#   .config/ihd.yaml, .config/ihd.yml
 # The first one found wins; any field left out keeps its built-in default.
 # All fields below are optional -- this file shows every one of them with
 # its default (or, where noted, a realistic example) so you can see what's
 # available and delete what you don't need.
 
-# Bootstrapped at the top of CHANGELOG.md the first time `ihd release` runs
-# and the file doesn't exist yet. Default matches keepachangelog.com/en/1.1.0/.
-preamble: |
-  # Changelog
+# Path to the changelog file that `ihd release`/`ihd latest`/`ihd next-version`
+# read from and write to. Default: "CHANGELOG.md".
+changelog_path: "CHANGELOG.md"
 
-  All notable changes to this project will be documented in this file.
-
-  The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-  and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-# Body text used for a release that has zero pending entries, instead of
-# the usual ### Added/Changed/... kind sections. Default: "No notable changes".
-empty_release_message: "No notable changes"
+# Directory holding pending changelog fragments (with an "unreleased"
+# subdirectory). Default: ".changes".
+changes_dir: ".changes"
 
 # Go time.Format layout for the date in "## [vX.Y.Z] - <date>". Default is
 # "January 2, 2006" (renders like "August 13, 2026"). Use "2006-01-02" for
 # the plain Keep a Changelog convention instead.
 date_format: "January 2, 2006"
+
+# Base version `ihd next-version`/`ihd release` bump from when CHANGELOG.md
+# has no version section yet (i.e. before the very first release).
+default_base_version: "v0.0.0"
+
+# Body text used for a release that has zero pending entries, instead of
+# the usual ### Added/Changed/... kind sections. Default: "No notable changes".
+empty_release_message: "No notable changes"
 
 # A kind heading ("Added"/"Changed"/"Deprecated"/"Removed"/"Fixed"/"Security")
 # is only ever rendered when there's at least one entry of that kind -- this
@@ -37,6 +40,16 @@ date_format: "January 2, 2006"
 # renderer's table of contents / heading anchors).
 kind_heading_template: "### {kind}"
 
+# Bootstrapped at the top of CHANGELOG.md the first time `ihd release` runs
+# and the file doesn't exist yet. Default matches keepachangelog.com/en/1.1.0/.
+preamble: |
+  # Changelog
+
+  All notable changes to this project will be documented in this file.
+
+  The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+  and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 # Template for the "[vX.Y.Z]: <url>" reference link appended to the bottom
 # of CHANGELOG.md on every release. "{version}" is replaced with the
 # released version (e.g. "v1.5.0"). There is NO default -- if this is
@@ -44,7 +57,3 @@ kind_heading_template: "### {kind}"
 # your actual repository; the example below is the common GitHub shape
 # (GitLab/Forgejo/Gitea use the same /releases/tag/{version} path).
 release_link_template: "https://github.com/OWNER/REPO/releases/tag/{version}"
-
-# Base version `ihd next-version`/`ihd release` bump from when CHANGELOG.md
-# has no version section yet (i.e. before the very first release).
-default_base_version: "v0.0.0"

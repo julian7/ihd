@@ -30,7 +30,6 @@ func releaseCommand() *cli.Command {
 				Aliases: []string{"f"},
 				Usage:   "allow releasing a version that is not greater than the latest existing one",
 			},
-			&changelogFlag,
 			&cli.StringFlag{
 				Name:    "message",
 				Aliases: []string{"m"},
@@ -42,20 +41,20 @@ func releaseCommand() *cli.Command {
 }
 
 func runRelease(ctx context.Context, cmd *cli.Command) error {
-	changesDir := cmd.String("changes-dir")
-	changelogPath := cmd.String("changelog")
-
 	cfg, err := config.Load(".")
 	if err != nil {
 		return err
 	}
 
-	doc, err := readChangelogOrPreamble(changelogPath, cfg)
+	chDir := cfg.ChangesDir
+	chPath := cfg.ChangelogPath
+
+	doc, err := readChangelogOrPreamble(chPath, cfg)
 	if err != nil {
 		return err
 	}
 
-	entries, err := fragment.LoadAll(unreleasedDir(changesDir))
+	entries, err := fragment.LoadAll(unreleasedDir(chDir))
 	if err != nil {
 		return err
 	}
@@ -101,8 +100,8 @@ func runRelease(ctx context.Context, cmd *cli.Command) error {
 		doc = changelog.AppendLink(doc, version, link)
 	}
 
-	if err = os.WriteFile(changelogPath, []byte(doc), filePerm); err != nil {
-		return fmt.Errorf("write %s: %w", changelogPath, err)
+	if err = os.WriteFile(chPath, []byte(doc), filePerm); err != nil {
+		return fmt.Errorf("write %s: %w", chPath, err)
 	}
 
 	for _, e := range entries {

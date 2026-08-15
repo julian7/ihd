@@ -129,9 +129,11 @@ There are tuneables in configuration, which can make your life easier. The confi
 
 Configuration file settings:
 
-- preamble: Preamble section of a new `CHANGELOG.md` file. By default, it contains [Keep a Changelog](https://keepachangelog.com/) preamble.
-- empty_release_message: this is what's written by default, if there are no unreleased changes recorded. It can be overwritten with `ihd release --message` option, but in that case, the message will be unconditionally visible. Default: "No notable changes".
+- changelog_path: path to the changelog file. Default: `CHANGELOG.md`.
+- changes_dir: directory holding pending changelog fragments (with an `unreleased` subdirectory). Default: `.changes`. Note: configuration file discovery happens before reading the configuration, therefore configuration cannot be placed into non-default `changes_dir`.
 - date_format: the way release date is recorded in Changelog, in golang standard library [time](https://pkg.go.dev/time) format. Default: "January 2, 2006".
-- kind_heading_template: to allow slightly different rendering of change kinds like "Added", that line's formatting can be modified. Default: `### {kind}` (replacing `{kind}` with the capitalized name). Example: `**{kind}**:`.
-- release_link_template: link to the released tag in version control. Default is empty, suggested: `https://github.com/ORG/REPO/releases/tag/{version}` (replacing `{version}` with the appropriate release).
 - default_base_version: the very first (not released) version number. Default: `v0.0.0`.
+- empty_release_message: this is what's written by default, if there are no unreleased changes recorded. It can be overwritten with `ihd release --message` option, but in that case, the message will be unconditionally visible. Default: "No notable changes".
+- kind_heading_template: to allow slightly different rendering of change kinds like "Added", that line's formatting can be modified. Default: `### {kind}` (replacing `{kind}` with the capitalized name). Example: `**{kind}**:`.
+- preamble: Preamble section of a new `CHANGELOG.md` file. By default, it contains [Keep a Changelog](https://keepachangelog.com/) preamble.
+- release_link_template: link to the released tag in version control. Default is empty, suggested: `https://github.com/ORG/REPO/releases/tag/{version}` (replacing `{version}` with the appropriate release).

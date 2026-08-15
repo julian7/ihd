@@ -8,6 +8,7 @@ import (
 
 	"github.com/urfave/cli/v3"
 
+	"ihavedone.com/ihd/internal/config"
 	"ihavedone.com/ihd/internal/fragment"
 	"ihavedone.com/ihd/internal/gitutil"
 )
@@ -51,7 +52,12 @@ func runAdd(ctx context.Context, cmd *cli.Command) error {
 		return nil
 	}
 
-	path, err := fragment.Save(unreleasedDir(cmd.String("changes-dir")), e, time.Now())
+	cfg, err := config.Load(".")
+	if err != nil {
+		return err
+	}
+
+	path, err := fragment.Save(unreleasedDir(cfg.ChangesDir), e, time.Now())
 	if err != nil {
 		return err
 	}

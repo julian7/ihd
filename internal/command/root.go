@@ -27,12 +27,6 @@ func New(version string) *cli.Command {
 				Name:  "author",
 				Usage: "override the auto-detected git identity",
 			},
-			&cli.StringFlag{
-				Name:    "changes-dir",
-				Aliases: []string{"d"},
-				Value:   ".changes",
-				Usage:   "directory holding pending changelog fragments",
-			},
 			&cli.BoolFlag{
 				Name:    "dry-run",
 				Aliases: []string{"n"},

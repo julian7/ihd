@@ -18,10 +18,7 @@ func nextVersionCommand() *cli.Command {
 		Name:    "next-version",
 		Aliases: []string{"next"},
 		Usage:   "suggest the next version, based on pending changelog entries and git state",
-		Flags: []cli.Flag{
-			&changelogFlag,
-		},
-		Action: runNextVersion,
+		Action:  runNextVersion,
 	}
 }
 
@@ -35,7 +32,7 @@ func runNextVersion(ctx context.Context, cmd *cli.Command) error {
 		return err
 	}
 
-	doc, err := readChangelogOrPreamble(cmd.String("changelog"), cfg)
+	doc, err := readChangelogOrPreamble(cfg.ChangelogPath, cfg)
 	if err != nil {
 		return err
 	}
@@ -44,7 +41,7 @@ func runNextVersion(ctx context.Context, cmd *cli.Command) error {
 		latest = cfg.DefaultBaseVersion
 	}
 
-	entries, err := fragment.LoadAll(unreleasedDir(cmd.String("changes-dir")))
+	entries, err := fragment.LoadAll(unreleasedDir(cfg.ChangesDir))
 	if err != nil {
 		return err
 	}

@@ -18,31 +18,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 `
 
 const (
-	DefaultEmptyReleaseMessage = "No notable changes"
-	DefaultDateFormat          = "January 2, 2006"
 	DefaultBaseVersion         = "v0.0.0"
+	DefaultChangelogPath       = "CHANGELOG.md"
+	DefaultChangesDir          = ".changes"
+	DefaultDateFormat          = "January 2, 2006"
+	DefaultEmptyReleaseMessage = "No notable changes"
 	DefaultKindHeadingTemplate = "### {kind}"
 )
 
 // Config holds settings that affect changelog rendering and version
 // suggestion, overridable via one of the files in searchPaths.
 type Config struct {
-	Preamble            string `yaml:"preamble"`
-	EmptyReleaseMessage string `yaml:"empty_release_message"`
+	ChangelogPath       string `yaml:"changelog_path"`
+	ChangesDir          string `yaml:"changes_dir"`
 	DateFormat          string `yaml:"date_format"`
-	KindHeadingTemplate string `yaml:"kind_heading_template"`
-	ReleaseLinkTemplate string `yaml:"release_link_template"`
 	DefaultBaseVersion  string `yaml:"default_base_version"`
+	EmptyReleaseMessage string `yaml:"empty_release_message"`
+	KindHeadingTemplate string `yaml:"kind_heading_template"`
+	Preamble            string `yaml:"preamble"`
+	ReleaseLinkTemplate string `yaml:"release_link_template"`
 }
 
 func defaults() *Config {
 	return &Config{
-		Preamble:            DefaultPreamble,
-		EmptyReleaseMessage: DefaultEmptyReleaseMessage,
+		ChangelogPath:       DefaultChangelogPath,
+		ChangesDir:          DefaultChangesDir,
 		DateFormat:          DefaultDateFormat,
-		KindHeadingTemplate: DefaultKindHeadingTemplate,
-		ReleaseLinkTemplate: "",
 		DefaultBaseVersion:  DefaultBaseVersion,
+		EmptyReleaseMessage: DefaultEmptyReleaseMessage,
+		KindHeadingTemplate: DefaultKindHeadingTemplate,
+		Preamble:            DefaultPreamble,
+		ReleaseLinkTemplate: "",
 	}
 }
 
