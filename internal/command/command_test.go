@@ -60,7 +60,7 @@ func run(t *testing.T, args ...string) (string, error) {
 func TestAddCreatesFragment(t *testing.T) {
 	dir := chdirTemp(t)
 
-	out, err := run(t, "-k", "Added", "-s", "minor", "Add widget support")
+	out, err := run(t, "-t", "Added", "-s", "minor", "Add widget support")
 	if err != nil {
 		t.Fatalf("add: %v (%s)", err, out)
 	}
@@ -76,7 +76,7 @@ func TestAddCreatesFragment(t *testing.T) {
 
 func TestAddRejectsEmptyMessage(t *testing.T) {
 	chdirTemp(t)
-	if _, err := run(t, "-k", "Added", "-s", "minor"); err == nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor"); err == nil {
 		t.Errorf("expected error for missing message")
 	}
 }
@@ -98,10 +98,10 @@ func TestCheckAllowEmpty(t *testing.T) {
 func TestReleaseThenLatest(t *testing.T) {
 	chdirTemp(t)
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "Add widget support"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "Add widget support"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
-	if _, err := run(t, "-k", "Fixed", "-s", "patch", "Fix crash on empty input"); err != nil {
+	if _, err := run(t, "-t", "Fixed", "-s", "patch", "Fix crash on empty input"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 
@@ -186,7 +186,7 @@ func TestReleaseMessageSuppressesEmptyPlaceholder(t *testing.T) {
 func TestReleaseMessageWithEntriesIsSeparateParagraph(t *testing.T) {
 	chdirTemp(t)
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "Add widget support"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "Add widget support"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 
@@ -208,7 +208,7 @@ func TestReleaseMessageWithEntriesIsSeparateParagraph(t *testing.T) {
 func TestReleaseDryRunDoesNotTouchFiles(t *testing.T) {
 	chdirTemp(t)
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "Add widget support"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "Add widget support"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 
@@ -240,14 +240,14 @@ func TestReleaseDryRunDoesNotTouchFiles(t *testing.T) {
 func TestReleaseDryRunStillValidatesForce(t *testing.T) {
 	chdirTemp(t)
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "First entry"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "First entry"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 	if _, err := run(t, "release", "--version", "v1.0.0"); err != nil {
 		t.Fatalf("first release: %v", err)
 	}
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "Second entry"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "Second entry"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 	if _, err := run(t, "release", "--version", "v1.0.0", "--dry-run"); err == nil {
@@ -258,14 +258,14 @@ func TestReleaseDryRunStillValidatesForce(t *testing.T) {
 func TestReleaseRejectsNonGreaterVersionWithoutForce(t *testing.T) {
 	chdirTemp(t)
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "First entry"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "First entry"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 	if _, err := run(t, "release", "--version", "v1.0.0"); err != nil {
 		t.Fatalf("first release: %v", err)
 	}
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "Second entry"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "Second entry"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 	if _, err := run(t, "release", "--version", "v1.0.0"); err == nil {
@@ -310,7 +310,7 @@ func TestConfigDrivesChangelogAndChangesDir(t *testing.T) {
 		t.Fatalf("write config: %v", err)
 	}
 
-	if _, err := run(t, "-k", "Added", "-s", "minor", "Add widget support"); err != nil {
+	if _, err := run(t, "-t", "Added", "-s", "minor", "Add widget support"); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 

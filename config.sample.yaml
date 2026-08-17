@@ -26,19 +26,19 @@ date_format: "January 2, 2006"
 default_base_version: "v0.0.0"
 
 # Body text used for a release that has zero pending entries, instead of
-# the usual ### Added/Changed/... kind sections. Default: "No notable changes".
+# the usual ### Added/Changed/... type sections. Default: "No notable changes".
 empty_release_message: "No notable changes"
 
-# A kind heading ("Added"/"Changed"/"Deprecated"/"Removed"/"Fixed"/"Security")
-# is only ever rendered when there's at least one entry of that kind -- this
+# A type heading ("Added"/"Changed"/"Deprecated"/"Removed"/"Fixed"/"Security")
+# is only ever rendered when there's at least one entry of that type -- this
 # is NOT configurable, unlike everything else in this file. What IS
-# configurable is how that heading is rendered: "{kind}" is replaced with
-# the canonical kind name. Default renders a level-3 Markdown heading, e.g.
+# configurable is how that heading is rendered: "{type}" is replaced with
+# the canonical type name. Default renders a level-3 Markdown heading, e.g.
 # "### Added". Override to change heading level, style, or wording -- e.g.
-# "**{kind}**" for bold text instead of a heading (handy if a long release
+# "**{type}**" for bold text instead of a heading (handy if a long release
 # history repeating "### Added" across many versions bothers your Markdown
 # renderer's table of contents / heading anchors).
-kind_heading_template: "### {kind}"
+type_heading_template: "### {type}"
 
 # Bootstrapped at the top of CHANGELOG.md the first time `ihd release` runs
 # and the file doesn't exist yet. Default matches keepachangelog.com/en/1.1.0/.

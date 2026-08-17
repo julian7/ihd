@@ -131,7 +131,7 @@ func TestAddedFiles(t *testing.T) {
 	if err = os.MkdirAll(unreleased, 0o755); err != nil {
 		t.Fatalf("mkdir: %v", err)
 	}
-	if err = os.WriteFile(filepath.Join(unreleased, "entry.yaml"), []byte("message: x\nkind: Added\nseverity: patch\n"), 0o644); err != nil {
+	if err = os.WriteFile(filepath.Join(unreleased, "entry.yaml"), []byte("message: x\ntype: Added\nseverity: patch\n"), 0o644); err != nil {
 		t.Fatalf("write: %v", err)
 	}
 	runOrFatal(t, dir, "add", ".changes")

@@ -1,0 +1,4 @@
+message: kind is renamed to type
+type: Changed
+severity: minor
+author: Balazs Nagy <julsevern@gmail.com>

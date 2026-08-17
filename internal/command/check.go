@@ -62,7 +62,7 @@ func runCheck(ctx context.Context, cmd *cli.Command) error {
 			fmt.Fprintln(cmd.Writer, "no new changelog fragment found; allowed by --allow-empty")
 			return nil
 		}
-		return fmt.Errorf(`no new changelog fragment found under %s since %s; run 'ihd -k <kind> -s <severity> "message"'`, dir, base)
+		return fmt.Errorf(`no new changelog fragment found under %s since %s; run 'ihd -k <type> -s <severity> "message"'`, dir, base)
 	}
 
 	for _, path := range added {
@@ -70,7 +70,7 @@ func runCheck(ctx context.Context, cmd *cli.Command) error {
 		if loadErr != nil {
 			return fmt.Errorf("invalid fragment %s: %w", path, loadErr)
 		}
-		fmt.Fprintf(cmd.Writer, "%s: [%s/%s] %s\n", path, e.Kind, e.Severity, e.Message)
+		fmt.Fprintf(cmd.Writer, "%s: [%s/%s] %s\n", path, e.Type, e.Severity, e.Message)
 	}
 	return nil
 }

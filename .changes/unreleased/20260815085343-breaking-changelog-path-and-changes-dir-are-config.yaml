@@ -1,4 +1,4 @@
 message: 'breaking: changelog path and changes dir are configurables, not cli parameters'
-kind: Changed
+type: Changed
 severity: minor
 author: Balazs Nagy <julsevern@gmail.com>

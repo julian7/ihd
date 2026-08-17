@@ -24,8 +24,8 @@ func TestLoadDefaultsWhenNoFile(t *testing.T) {
 	if cfg.DefaultBaseVersion != DefaultBaseVersion {
 		t.Errorf("DefaultBaseVersion = %q, want default", cfg.DefaultBaseVersion)
 	}
-	if cfg.KindHeadingTemplate != DefaultKindHeadingTemplate {
-		t.Errorf("KindHeadingTemplate = %q, want default", cfg.KindHeadingTemplate)
+	if cfg.TypeHeadingTemplate != DefaultTypeHeadingTemplate {
+		t.Errorf("TypeHeadingTemplate = %q, want default", cfg.TypeHeadingTemplate)
 	}
 	if cfg.ReleaseLinkTemplate != "" {
 		t.Errorf("TagLinkTemplate should default to empty")
@@ -42,7 +42,7 @@ func TestLoadPartialOverride(t *testing.T) {
 	dir := t.TempDir()
 	writeConfig(t, dir, ".changes/config.yaml", `
 empty_release_message: "Nothing to see here"
-kind_heading_template: "## {kind}"
+type_heading_template: "## {type}"
 `)
 
 	cfg, err := Load(dir)
@@ -52,8 +52,8 @@ kind_heading_template: "## {kind}"
 	if cfg.EmptyReleaseMessage != "Nothing to see here" {
 		t.Errorf("EmptyReleaseMessage = %q, want override", cfg.EmptyReleaseMessage)
 	}
-	if cfg.KindHeadingTemplate != "## {kind}" {
-		t.Errorf("KindHeadingTemplate = %q, want override", cfg.KindHeadingTemplate)
+	if cfg.TypeHeadingTemplate != "## {type}" {
+		t.Errorf("TypeHeadingTemplate = %q, want override", cfg.TypeHeadingTemplate)
 	}
 	if cfg.DateFormat != DefaultDateFormat {
 		t.Errorf("DateFormat should keep default, got %q", cfg.DateFormat)
@@ -87,15 +87,15 @@ func TestTagLink(t *testing.T) {
 	}
 }
 
-func TestKindHeading(t *testing.T) {
+func TestTypeHeading(t *testing.T) {
 	cfg := defaults()
-	if got, want := cfg.KindHeading("Added"), "### Added"; got != want {
-		t.Errorf("KindHeading (default) = %q, want %q", got, want)
+	if got, want := cfg.TypeHeading("Added"), "### Added"; got != want {
+		t.Errorf("TypeHeading (default) = %q, want %q", got, want)
 	}
 
-	cfg.KindHeadingTemplate = "**{kind}**"
-	if got, want := cfg.KindHeading("Security"), "**Security**"; got != want {
-		t.Errorf("KindHeading (override) = %q, want %q", got, want)
+	cfg.TypeHeadingTemplate = "**{type}**"
+	if got, want := cfg.TypeHeading("Security"), "**Security**"; got != want {
+		t.Errorf("TypeHeading (override) = %q, want %q", got, want)
 	}
 }
 

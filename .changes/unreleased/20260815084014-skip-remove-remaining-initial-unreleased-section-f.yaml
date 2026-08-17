@@ -1,4 +1,4 @@
 message: Skip / remove remaining initial Unreleased section from CHANGELOG
-kind: Added
+type: Added
 severity: minor
 author: Balazs Nagy <julsevern@gmail.com>

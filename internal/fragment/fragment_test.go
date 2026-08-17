@@ -8,31 +8,31 @@ import (
 	"time"
 )
 
-func TestParseKind(t *testing.T) {
+func TestParseType(t *testing.T) {
 	cases := []struct {
 		in      string
-		want    Kind
+		want    Type
 		wantErr bool
 	}{
-		{"Added", KindAdded, false},
-		{"added", KindAdded, false},
-		{"SECURITY", KindSecurity, false},
+		{"Added", TypeAdded, false},
+		{"added", TypeAdded, false},
+		{"SECURITY", TypeSecurity, false},
 		{"Bogus", "", true},
 		{"", "", true},
 	}
 	for _, c := range cases {
-		got, err := ParseKind(c.in)
+		got, err := ParseType(c.in)
 		if c.wantErr {
 			if err == nil {
-				t.Errorf("ParseKind(%q): expected error, got %q", c.in, got)
+				t.Errorf("ParseType(%q): expected error, got %q", c.in, got)
 			}
 			continue
 		}
 		if err != nil {
-			t.Errorf("ParseKind(%q): unexpected error: %v", c.in, err)
+			t.Errorf("ParseType(%q): unexpected error: %v", c.in, err)
 		}
 		if got != c.want {
-			t.Errorf("ParseKind(%q) = %q, want %q", c.in, got, c.want)
+			t.Errorf("ParseType(%q) = %q, want %q", c.in, got, c.want)
 		}
 	}
 }
@@ -111,22 +111,22 @@ func TestGenerateFilename(t *testing.T) {
 }
 
 func TestEntryValidate(t *testing.T) {
-	valid := New("msg", KindAdded, SeverityMinor, "")
+	valid := New("msg", TypeAdded, SeverityMinor, "")
 	if err := valid.Validate(); err != nil {
 		t.Errorf("expected valid entry, got error: %v", err)
 	}
 
-	noMessage := New("", KindAdded, SeverityMinor, "")
+	noMessage := New("", TypeAdded, SeverityMinor, "")
 	if err := noMessage.Validate(); err == nil {
 		t.Errorf("expected error for empty message")
 	}
 
-	badKind := New("msg", Kind("Bogus"), SeverityMinor, "")
-	if err := badKind.Validate(); err == nil {
-		t.Errorf("expected error for bad kind")
+	badType := New("msg", Type("Bogus"), SeverityMinor, "")
+	if err := badType.Validate(); err == nil {
+		t.Errorf("expected error for bad type")
 	}
 
-	badSeverity := New("msg", KindAdded, Severity("bogus"), "")
+	badSeverity := New("msg", TypeAdded, Severity("bogus"), "")
 	if err := badSeverity.Validate(); err == nil {
 		t.Errorf("expected error for bad severity")
 	}
@@ -135,7 +135,7 @@ func TestEntryValidate(t *testing.T) {
 func TestSaveLoadRoundTrip(t *testing.T) {
 	dir := t.TempDir()
 	now := time.Date(2026, 8, 13, 15, 12, 4, 0, time.UTC)
-	e := New("Add widget support", KindAdded, SeverityMinor, "Jane Doe <jane@example.com>")
+	e := New("Add widget support", TypeAdded, SeverityMinor, "Jane Doe <jane@example.com>")
 
 	path, err := Save(dir, e, now)
 	if err != nil {
@@ -150,7 +150,7 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	if loaded.Message != e.Message || loaded.Kind != e.Kind || loaded.Severity != e.Severity || loaded.Author != e.Author {
+	if loaded.Message != e.Message || loaded.Type != e.Type || loaded.Severity != e.Severity || loaded.Author != e.Author {
 		t.Errorf("round trip mismatch: got %+v, want %+v", loaded, e)
 	}
 	if loaded.Filename != path {
@@ -161,7 +161,7 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 func TestSaveOmitsEmptyAuthor(t *testing.T) {
 	dir := t.TempDir()
 	now := time.Date(2026, 8, 13, 15, 12, 4, 0, time.UTC)
-	e := New("No override applied", KindFixed, SeverityPatch, "")
+	e := New("No override applied", TypeFixed, SeverityPatch, "")
 
 	path, err := Save(dir, e, now)
 	if err != nil {
@@ -192,7 +192,7 @@ func TestLoadAllSortedAndMissingDir(t *testing.T) {
 		time.Date(2026, 8, 14, 9, 0, 0, 0, time.UTC),
 	}
 	for i, ts := range times {
-		e := New("entry", KindAdded, SeverityPatch, "")
+		e := New("entry", TypeAdded, SeverityPatch, "")
 		if _, err = Save(dir, e, ts); err != nil {
 			t.Fatalf("Save #%d: %v", i, err)
 		}
@@ -214,7 +214,7 @@ func TestLoadAllSortedAndMissingDir(t *testing.T) {
 
 func TestRemove(t *testing.T) {
 	dir := t.TempDir()
-	e := New("to be removed", KindAdded, SeverityPatch, "")
+	e := New("to be removed", TypeAdded, SeverityPatch, "")
 	path, err := Save(dir, e, time.Now().UTC())
 	if err != nil {
 		t.Fatalf("Save: %v", err)

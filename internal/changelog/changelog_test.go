@@ -20,9 +20,9 @@ func testConfig() *config.Config {
 func TestRenderOrderingAndOmission(t *testing.T) {
 	cfg := testConfig()
 	entries := []*fragment.Entry{
-		fragment.New("Fix crash on empty input", fragment.KindFixed, fragment.SeverityPatch, ""),
-		fragment.New("Add widget support", fragment.KindAdded, fragment.SeverityMinor, ""),
-		fragment.New("Add second widget", fragment.KindAdded, fragment.SeverityMinor, ""),
+		fragment.New("Fix crash on empty input", fragment.TypeFixed, fragment.SeverityPatch, ""),
+		fragment.New("Add widget support", fragment.TypeAdded, fragment.SeverityMinor, ""),
+		fragment.New("Add second widget", fragment.TypeAdded, fragment.SeverityMinor, ""),
 	}
 	date := time.Date(2026, 8, 13, 0, 0, 0, 0, time.UTC)
 
@@ -40,16 +40,16 @@ func TestRenderOrderingAndOmission(t *testing.T) {
 
 	for _, missing := range []string{"### Changed", "### Deprecated", "### Removed", "### Security"} {
 		if strings.Contains(section.Body, missing) {
-			t.Errorf("body should not contain empty kind heading %q", missing)
+			t.Errorf("body should not contain empty type heading %q", missing)
 		}
 	}
 }
 
-func TestRenderKindHeadingTemplate(t *testing.T) {
+func TestRenderTypeHeadingTemplate(t *testing.T) {
 	cfg := testConfig()
-	cfg.KindHeadingTemplate = "**{kind}**"
+	cfg.TypeHeadingTemplate = "**{type}**"
 	entries := []*fragment.Entry{
-		fragment.New("Add widget support", fragment.KindAdded, fragment.SeverityMinor, ""),
+		fragment.New("Add widget support", fragment.TypeAdded, fragment.SeverityMinor, ""),
 	}
 	section := Render("v1.5.0", time.Now(), entries, cfg, "")
 	if !strings.Contains(section.Body, "**Added**") {
@@ -59,7 +59,7 @@ func TestRenderKindHeadingTemplate(t *testing.T) {
 		t.Errorf("default '### Added' heading should not appear once templated, got:\n%s", section.Body)
 	}
 	if strings.Contains(section.Body, "Security") {
-		t.Errorf("empty kind should not be rendered, got:\n%s", section.Body)
+		t.Errorf("empty type should not be rendered, got:\n%s", section.Body)
 	}
 }
 
@@ -85,7 +85,7 @@ func TestRenderEmptyReleaseWithMessageSuppressesPlaceholder(t *testing.T) {
 func TestRenderMessageParagraphWithEntries(t *testing.T) {
 	cfg := testConfig()
 	entries := []*fragment.Entry{
-		fragment.New("Add widget support", fragment.KindAdded, fragment.SeverityMinor, ""),
+		fragment.New("Add widget support", fragment.TypeAdded, fragment.SeverityMinor, ""),
 	}
 	section := Render("v1.5.0", time.Now(), entries, cfg, "This release focuses on widgets.")
 	want := "This release focuses on widgets.\n\n### Added\n\n- Add widget support"

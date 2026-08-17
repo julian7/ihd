@@ -23,7 +23,7 @@ const (
 	DefaultChangesDir          = ".changes"
 	DefaultDateFormat          = "January 2, 2006"
 	DefaultEmptyReleaseMessage = "No notable changes"
-	DefaultKindHeadingTemplate = "### {kind}"
+	DefaultTypeHeadingTemplate = "### {type}"
 )
 
 // Config holds settings that affect changelog rendering and version
@@ -34,7 +34,7 @@ type Config struct {
 	DateFormat          string `yaml:"date_format"`
 	DefaultBaseVersion  string `yaml:"default_base_version"`
 	EmptyReleaseMessage string `yaml:"empty_release_message"`
-	KindHeadingTemplate string `yaml:"kind_heading_template"`
+	TypeHeadingTemplate string `yaml:"type_heading_template"`
 	Preamble            string `yaml:"preamble"`
 	ReleaseLinkTemplate string `yaml:"release_link_template"`
 }
@@ -46,7 +46,7 @@ func defaults() *Config {
 		DateFormat:          DefaultDateFormat,
 		DefaultBaseVersion:  DefaultBaseVersion,
 		EmptyReleaseMessage: DefaultEmptyReleaseMessage,
-		KindHeadingTemplate: DefaultKindHeadingTemplate,
+		TypeHeadingTemplate: DefaultTypeHeadingTemplate,
 		Preamble:            DefaultPreamble,
 		ReleaseLinkTemplate: "",
 	}
@@ -95,8 +95,8 @@ func (c *Config) ReleaseLink(version string) string {
 	return strings.ReplaceAll(c.ReleaseLinkTemplate, "{version}", version)
 }
 
-// KindHeading expands KindHeadingTemplate for kind (e.g. "Added"),
-// replacing the "{kind}" placeholder.
-func (c *Config) KindHeading(kind string) string {
-	return strings.ReplaceAll(c.KindHeadingTemplate, "{kind}", kind)
+// TypeHeading expands TypeHeadingTemplate for type (e.g. "Added"),
+// replacing the "{type}" placeholder.
+func (c *Config) TypeHeading(changeType string) string {
+	return strings.ReplaceAll(c.TypeHeadingTemplate, "{type}", changeType)
 }

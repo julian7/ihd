@@ -1,2 +1,2 @@
-kind_heading_template: "{kind}:"
+type_heading_template: "{type}:"
 release_link_template: "https://github.com/julian7/ihd/releases/tag/{version}"

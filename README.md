@@ -9,12 +9,12 @@ This CLI can help you make awesome CHANGELOGs, in the [Keep a Changelog](https:/
 In its simplest usage form, you can record changelog entries:
 
 ```
-$ ihd --kind Added --severity patch "A very cool feature"
+$ ihd --type Added --severity patch "A very cool feature"
 .changes/unreleased/20260813181242-a-very-cool-feature.yaml
 
 $ cat .changes/unreleased/20260813181242-a-very-cool-feature.yaml
 message: A very cool feature
-kind: Added
+type: Added
 severity: patch
 author: Balazs Nagy <julsevern@gmail.com>
 ```
@@ -47,7 +47,7 @@ Continuous Integration can check whether every PR is coming with a changelog ent
 
 ```
 $ ihd check --base <commit-ish>
-ihd: no new changelog fragment found under .changes/unreleased since <commit-ish>; run 'ihd -k <kind> -s <severity> "message"'
+ihd: no new changelog fragment found under .changes/unreleased since <commit-ish>; run 'ihd -k <type> -s <severity> "message"'
 ```
 
 The command returns with failure, if there are no files appeared in git history since the base commit. With the option `--allow-empty`, the command will return success (0) even if no changelog entries were added.
@@ -134,6 +134,6 @@ Configuration file settings:
 - date_format: the way release date is recorded in Changelog, in golang standard library [time](https://pkg.go.dev/time) format. Default: "January 2, 2006".
 - default_base_version: the very first (not released) version number. Default: `v0.0.0`.
 - empty_release_message: this is what's written by default, if there are no unreleased changes recorded. It can be overwritten with `ihd release --message` option, but in that case, the message will be unconditionally visible. Default: "No notable changes".
-- kind_heading_template: to allow slightly different rendering of change kinds like "Added", that line's formatting can be modified. Default: `### {kind}` (replacing `{kind}` with the capitalized name). Example: `**{kind}**:`.
+- type_heading_template: to allow slightly different rendering of change types like "Added", that line's formatting can be modified. Default: `### {type}` (replacing `{type}` with the capitalized name). Example: `**{type}**:`.
 - preamble: Preamble section of a new `CHANGELOG.md` file. By default, it contains [Keep a Changelog](https://keepachangelog.com/) preamble.
 - release_link_template: link to the released tag in version control. Default is empty, suggested: `https://github.com/ORG/REPO/releases/tag/{version}` (replacing `{version}` with the appropriate release).

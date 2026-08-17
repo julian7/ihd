@@ -14,8 +14,8 @@ func New(version string) *cli.Command {
 		Version: version,
 		Flags: []cli.Flag{
 			&cli.StringFlag{
-				Name:    "kind",
-				Aliases: []string{"k"},
+				Name:    "type",
+				Aliases: []string{"t"},
 				Usage:   "Added|Changed|Deprecated|Removed|Fixed|Security (required)",
 			},
 			&cli.StringFlag{

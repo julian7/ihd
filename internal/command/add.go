@@ -14,11 +14,11 @@ import (
 )
 
 func runAdd(ctx context.Context, cmd *cli.Command) error {
-	kindStr := cmd.String("kind")
-	if kindStr == "" {
-		return fmt.Errorf("--kind is required (Added|Changed|Deprecated|Removed|Fixed|Security)")
+	typeStr := cmd.String("type")
+	if typeStr == "" {
+		return fmt.Errorf("--type is required (Added|Changed|Deprecated|Removed|Fixed|Security)")
 	}
-	kind, err := fragment.ParseKind(kindStr)
+	changeType, err := fragment.ParseType(typeStr)
 	if err != nil {
 		return err
 	}
@@ -34,7 +34,7 @@ func runAdd(ctx context.Context, cmd *cli.Command) error {
 
 	message := strings.TrimSpace(strings.Join(cmd.StringArgs("message"), " "))
 	if message == "" {
-		return fmt.Errorf(`message must not be empty; usage: ihd -k <kind> -s <severity> "message"`)
+		return fmt.Errorf(`message must not be empty; usage: ihd -k <type> -s <severity> "message"`)
 	}
 
 	author := cmd.String("author")
@@ -42,10 +42,10 @@ func runAdd(ctx context.Context, cmd *cli.Command) error {
 		author = gitutil.Identity(ctx, ".")
 	}
 
-	e := fragment.New(message, kind, severity, author)
+	e := fragment.New(message, changeType, severity, author)
 
 	if cmd.Bool("dry-run") {
-		fmt.Fprintf(cmd.Writer, "kind: %s\nseverity: %s\nmessage: %s\n", e.Kind, e.Severity, e.Message)
+		fmt.Fprintf(cmd.Writer, "type: %s\nseverity: %s\nmessage: %s\n", e.Type, e.Severity, e.Message)
 		if e.Author != "" {
 			fmt.Fprintf(cmd.Writer, "author: %s\n", e.Author)
 		}

@@ -19,15 +19,15 @@ const (
 // Entry is a single pending changelog fragment.
 type Entry struct {
 	Message  string   `yaml:"message"`
-	Kind     Kind     `yaml:"kind"`
+	Type     Type     `yaml:"type"`
 	Severity Severity `yaml:"severity"`
 	Author   string   `yaml:"author,omitempty"`
 	Filename string   `yaml:"-"`
 }
 
 // New builds an Entry from already-parsed fields.
-func New(message string, kind Kind, severity Severity, author string) *Entry {
-	return &Entry{Message: message, Kind: kind, Severity: severity, Author: author}
+func New(message string, changeType Type, severity Severity, author string) *Entry {
+	return &Entry{Message: message, Type: changeType, Severity: severity, Author: author}
 }
 
 // Validate checks that the entry has everything required to be rendered.
@@ -35,7 +35,7 @@ func (e *Entry) Validate() error {
 	if strings.TrimSpace(e.Message) == "" {
 		return fmt.Errorf("message must not be empty")
 	}
-	if _, err := ParseKind(string(e.Kind)); err != nil {
+	if _, err := ParseType(string(e.Type)); err != nil {
 		return err
 	}
 	if _, err := ParseSeverity(string(e.Severity)); err != nil {

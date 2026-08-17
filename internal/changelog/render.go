@@ -31,19 +31,19 @@ func Render(version string, date time.Time, entries []*fragment.Entry, cfg *conf
 		return Section{Heading: heading, Body: strings.Join(paragraphs, "\n\n")}
 	}
 
-	byKind := make(map[fragment.Kind][]*fragment.Entry)
+	byType := make(map[fragment.Type][]*fragment.Entry)
 	for _, e := range entries {
-		byKind[e.Kind] = append(byKind[e.Kind], e)
+		byType[e.Type] = append(byType[e.Type], e)
 	}
 
 	var blocks []string
-	for _, k := range fragment.KindOrder() {
-		es := byKind[k]
+	for _, k := range fragment.TypeOrder() {
+		es := byType[k]
 		if len(es) == 0 {
 			continue
 		}
 		var b strings.Builder
-		b.WriteString(cfg.KindHeading(string(k)))
+		b.WriteString(cfg.TypeHeading(string(k)))
 		b.WriteString("\n\n")
 		for _, e := range es {
 			b.WriteString("- ")

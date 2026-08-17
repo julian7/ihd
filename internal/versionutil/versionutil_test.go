@@ -9,7 +9,7 @@ import (
 func entries(severities ...fragment.Severity) []*fragment.Entry {
 	out := make([]*fragment.Entry, 0, len(severities))
 	for _, s := range severities {
-		out = append(out, fragment.New("msg", fragment.KindAdded, s, ""))
+		out = append(out, fragment.New("msg", fragment.TypeAdded, s, ""))
 	}
 	return out
 }
