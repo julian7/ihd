@@ -137,3 +137,11 @@ Configuration file settings:
 - type_heading_template: to allow slightly different rendering of change types like "Added", that line's formatting can be modified. Default: `### {type}` (replacing `{type}` with the capitalized name). Example: `**{type}**:`.
 - preamble: Preamble section of a new `CHANGELOG.md` file. By default, it contains [Keep a Changelog](https://keepachangelog.com/) preamble.
 - release_link_template: link to the released tag in version control. Default is empty, suggested: `https://github.com/ORG/REPO/releases/tag/{version}` (replacing `{version}` with the appropriate release).
+
+## How `ihd` fares compared to `changie`?
+
+- Scope: `changie` is far more configurable and feature-rich, while `ihd` is a minimal, opiniated tool
+- Versioning logic: `ihd` has a semver bumping built-in, while `changie` leaves this more manual
+- Tooling and integration: `ihd` provides `next-version` command, similar to `git describe` to display current version information; it also supports CI checks to verify a pull request also has a changelog entry
+
+Overall, `changie` offers better integrations to various tools, while `ihd` is a minimal, more disciplined solution.
